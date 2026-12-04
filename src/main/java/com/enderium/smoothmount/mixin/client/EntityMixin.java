@@ -75,12 +75,16 @@ public abstract class EntityMixin implements MountState, EntityContext {
     @Unique
     private WeakReference<Entity> lastVehicle = new WeakReference<>(null);
 
+    @Unique
+    private int lastMountTime;
 
     @Inject(method = "startRiding(Lnet/minecraft/world/entity/Entity;ZZ)Z", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;setPose(Lnet/minecraft/world/entity/Pose;)V"))
     public void startRide(Entity entity, boolean bl, boolean bl2, CallbackInfoReturnable<Boolean> cir) {
         Entity self = (Entity) (Object) this;
         if (!(self instanceof Avatar player)) return;
         if (!player.level().isClientSide()) return;
+        if (tickCount()-lastMountTime<2)return;
+        lastMountTime=tickCount();
         lastVehicle = new WeakReference<>(entity);
         PlayerAnimationState state = (PlayerAnimationState) player;
         state.smoothMount$stopDismount();
@@ -110,7 +114,8 @@ public abstract class EntityMixin implements MountState, EntityContext {
     public void stopRide(CallbackInfo ci) {
         if (!(((Object) this) instanceof Avatar player)) return;
         if (!player.level().isClientSide()) return;
-
+        if (vehicle==null)return;
+        if (tickCount()-lastMountTime<1)return;
         lastMountPos = player.oldPosition();
         PlayerAnimationState state = (PlayerAnimationState) player;
         state.smoothMount$stopMount();
