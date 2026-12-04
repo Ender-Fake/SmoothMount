@@ -6,6 +6,7 @@ import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.client.Camera;
+import net.minecraft.client.DeltaTracker;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
@@ -42,18 +43,27 @@ public abstract class CameraMixin implements CameraModifier {
     private Vec3 smoothMount$sourcePosition;
 
 
-    @Definition(id = "bl", local = @Local(type = boolean.class, ordinal = 0, argsOnly = true))
+    //? if <=1.21.11 {
+    /*@Definition(id = "bl", local = @Local(type = boolean.class, ordinal = 0, argsOnly = true))
     @Expression(value = "bl")
     @Inject(method = "setup", at = @At(value = "MIXINEXTRAS:EXPRESSION"), slice = @Slice(from = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;isPassenger()Z")))
     //@Inject(method = "setup", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;isPassenger()Z", ordinal = 0, shift = At.Shift.AFTER, by = 1), slice = @Slice(from = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;isPassenger()Z")))
     public void lerpPos(Level level, Entity entity, boolean bl, boolean bl2, float f, CallbackInfo ci) {
 
         smoothMount$sourcePosition = position;
-
         smoothMount$smoothModifier.computeAndSet();
 
+    }
+    *///?} else {
+
+    @Inject(method = "alignWithEntity", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/CameraType;isMirrored()Z", shift = At.Shift.AFTER))
+    public void lerpPos(float partialTicks, CallbackInfo ci) {
+        smoothMount$sourcePosition = position;
+        smoothMount$smoothModifier.computeAndSet();
 
     }
+    //?}
+
 
     @Override
     public SmoothCameraModifier smoothMount$getSmoothModifier() {
