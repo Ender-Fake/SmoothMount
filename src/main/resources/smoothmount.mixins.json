@@ -2,13 +2,30 @@
   "required": true,
   "minVersion": "0.8",
   "package": "com.enderium.smoothmount.mixin",
-  "compatibilityLevel": "JAVA_21",
+  "compatibilityLevel": "${java}",
   "mixins": [
+  ],
+  "client": [
+    "client.AvatarMixin",
+    "client.AvatarRendererMixin",
+    "client.AvatarRenderStateMixin",
+    "client.CameraMixin",
+    "client.EntityMixin",
+    "client.LivingEntityMixin",
+    "client.EntityRendererMixin",
+    "client.EntityRenderStateMixin",
+    "client.ModelPartMixin",
+    "client.PlayerModelMixin",
+    "client.accesor.ModelPartAccessor",
+    "client.emf.EMFModelPartWithStateMixin"
   ],
   "injectors": {
     "defaultRequire": 1
   },
   "overwrites": {
     "requireAnnotations": true
+  },
+  "mixinextras": {
+    "minVersion": "0.5.5"
   }
 }

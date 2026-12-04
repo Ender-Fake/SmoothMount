@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "id": "smoothmount",
+  "id": "${id}",
   "version": "${version}",
-  "name": "SmoothMount",
+  "name": "${name}",
   "description": "This mod adds smooth camera and player animations when mounting horses, camels and other mounts.",
   "authors": ["Ender_Fake"],
   "contact": {
@@ -14,20 +14,16 @@
   "environment": "client",
   "entrypoints": {
     "client": [
-      "com.enderium.smoothmount.client.SmoothmountClient"
+      "com.enderium.smoothmount.client.SmoothMountClientFabric"
     ]
   },
   "mixins": [
-    "smoothmount.mixins.json",
-    {
-      "config": "smoothmount.client.mixins.json",
-      "environment": "client"
-    }
+    "smoothmount.mixins.json"
   ],
   "depends": {
-    "fabricloader": ">=${loader_version}",
+    "fabricloader": ">=${loader}",
     "fabric-api": "*",
-    "minecraft": "${minecraft_version}"
+    "minecraft": "${minecraft}"
   },
   "suggests": {
     "emf": ">=3.0.12"

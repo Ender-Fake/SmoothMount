@@ -1,0 +1,34 @@
+license = "LGPL-3.0-only"
+
+modLoader="javafml"
+loaderVersion="[1,)"
+
+[[mods]]
+modId = "${id}"
+displayName = "${name}"
+version = "${version}"
+authors = "Ender_Fake"
+description = "A client mod that adds a quick block placement feature, but does it smartly."
+
+iconFile = "assets/smoothmount/icon.png"
+logoFile = "assets/smoothmount/icon.png"
+
+displayURL = "https://github.com/Ender-Fake/SmoothMount"
+issueTrackerURL = "https://github.com/Ender-Fake/SmoothMount/issues"
+
+[[mixins]]
+config = "smoothmount.mixins.json"
+
+[[dependencies.${id}]]
+modId = "minecraft"
+type = "required"
+versionRange = "${minecraft}"
+ordering = "NONE"
+side = "CLIENT"
+
+
+[[dependencies.${id}]]
+modId = "emf"
+type = "optional"
+side = "CLIENT"
+ordering = "AFTER"
