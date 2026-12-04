@@ -1,6 +1,7 @@
 package com.enderium.smoothmount.client.util;
 
 import com.enderium.smoothmount.state.CameraModifier;
+import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 
 public class CameraLerpUtils {
@@ -46,7 +47,14 @@ public class CameraLerpUtils {
     }*/
 
     public static void startSmoothCamera(long duration) {
-        CameraModifier camera = (CameraModifier) Minecraft.getInstance().gameRenderer.getMainCamera();
+        Camera mainCamera;
+        
+        //? if <=26.1 {
+        /*mainCamera=Minecraft.getInstance().gameRenderer.getMainCamera();
+        *///?} else
+        mainCamera=Minecraft.getInstance().gameRenderer.mainCamera();
+
+        CameraModifier camera = (CameraModifier) mainCamera;
         camera.smoothMount$getSmoothModifier().start(duration, camera.smoothMount$getSourcePosition(), camera.smoothMount$getYaw(), camera.smoothMount$getPitch());
     }
 
