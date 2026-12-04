@@ -86,7 +86,7 @@ public abstract class EMFModelPartWithStateMixin extends EMFModelPart implements
         if (useVanilla == vanilla) return;
         useVanilla = vanilla;
         for (ModelPart value : ((ModelPartAccessor) this).children().values()) {
-            if (value instanceof OtherRenderPart part) part.enableVanilla(vanilla);
+            if ((Object) value instanceof OtherRenderPart part) part.enableVanilla(vanilla);
         }
 
     }

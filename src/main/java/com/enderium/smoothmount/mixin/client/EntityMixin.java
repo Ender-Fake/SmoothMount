@@ -1,6 +1,6 @@
 package com.enderium.smoothmount.mixin.client;
 
-import com.enderium.smoothmount.client.SmoothmountClient;
+import com.enderium.smoothmount.client.SmoothMountClient;
 import com.enderium.smoothmount.client.entity.EntityContext;
 import com.enderium.smoothmount.client.entity.VehicleTypes;
 import com.enderium.smoothmount.client.model.animation.entity.AnimationType;
@@ -98,7 +98,7 @@ public abstract class EntityMixin implements MountState, EntityContext {
             return;
         }
 
-        lastMountPos = SmoothmountClient.instance().lastPlayerPos();
+        lastMountPos = SmoothMountClient.instance().lastPlayerPos();
 
         long time = instance.options.getCameraType().isFirstPerson() ? 300 : 450;
         CameraLerpUtils.startSmoothCamera(time);
