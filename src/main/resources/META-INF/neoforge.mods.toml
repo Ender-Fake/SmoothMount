@@ -8,7 +8,7 @@ modId = "${id}"
 displayName = "${name}"
 version = "${version}"
 authors = "Ender_Fake"
-description = "A client mod that adds a quick block placement feature, but does it smartly."
+description = "This mod adds smooth camera and player animations when mounting horses, camels and other mounts."
 
 iconFile = "assets/smoothmount/icon.png"
 logoFile = "assets/smoothmount/icon.png"
