@@ -55,6 +55,10 @@ dependencies {
     // Applies Mojang Mappings on obfuscated versions
     loomx.applyMojangMappings()
 
+    include("io.github.llamalad7:mixinextras-fabric:0.5.5")
+    implementation("io.github.llamalad7:mixinextras-fabric:0.5.5")
+    annotationProcessor("io.github.llamalad7:mixinextras-fabric:0.5.5")
+
     // Use `mod{dependency type}` even on 26.1+ - loom-back-compat converts them
     modImplementation("net.fabricmc:fabric-loader:${property("deps.fabric_loader")}")
     modImplementation("net.fabricmc.fabric-api:fabric-api:${property("deps.fabric_api")}")
