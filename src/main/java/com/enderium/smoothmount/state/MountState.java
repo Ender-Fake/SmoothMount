@@ -36,4 +36,13 @@ public interface MountState {
 
     Vec3 smoothMount$getVehicleAttachmentPoint(Entity entity);
 
+    Vec3 smoothMount$getPassengerRidingPosition(Entity entity);
+
+    //? if <=1.21.1 {
+    /*int smoothMount$lastMountTick();
+
+    void smoothMount$lastMountTick(int tick);
+
+    *///?}
+
 }

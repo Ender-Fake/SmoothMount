@@ -1,8 +1,10 @@
 package com.enderium.smoothmount.mixin.client;
 
+import org.spongepowered.asm.mixin.Mixin;
+
+//? if >=1.21.11 {
 import com.enderium.smoothmount.client.render.EntityRenderExtra;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
-import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 
 @Mixin(EntityRenderState.class)
@@ -34,3 +36,10 @@ public class EntityRenderStateMixin implements EntityRenderExtra {
     }
 
 }
+//?} else {
+
+/*@Mixin(targets = "net.minecraft.client.Minecraft")
+public class EntityRenderStateMixin {}
+
+*///?}
+

@@ -1,5 +1,6 @@
 package com.enderium.smoothmount.client.model.compat;
 
+import com.enderium.smoothmount.ModLoaderAccess;
 import com.enderium.smoothmount.client.util.ModelUtils;
 import net.minecraft.client.model.geom.ModelPart;
 
@@ -17,9 +18,8 @@ public class EMFModelCompat {
     }
 
     public static Runnable getModelFunction(ModelPart root) {
-
+        if (!ModLoaderAccess.INSTANCE.isModLoaded("emf"))return EMPTY_FUNCTION;
         Optional<ModelPart> part = ModelUtils.getPart(root, "body", "cape", "EMF_cape", "EMF_cloak", "EMF_cloak2");
-
         if (part.isPresent()) {
             return new Runnable() {
 

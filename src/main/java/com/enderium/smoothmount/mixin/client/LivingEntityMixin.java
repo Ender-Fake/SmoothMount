@@ -1,6 +1,7 @@
 package com.enderium.smoothmount.mixin.client;
 
 import com.enderium.smoothmount.client.entity.EntityContext;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -13,6 +14,9 @@ public abstract class LivingEntityMixin extends Entity implements EntityContext 
 
     @Shadow
     public float yBodyRot;
+
+    @Shadow
+    public float yBodyRotO;
 
     public LivingEntityMixin(EntityType<?> entityType, Level level) {
         super(entityType, level);
@@ -37,4 +41,13 @@ public abstract class LivingEntityMixin extends Entity implements EntityContext 
     public float yBodyRot() {
         return yBodyRot;
     }
+
+
+    //? if <=1.20.1 {
+    /*@Override
+    public float smoothmount$getPreciseBodyRotation(float a) {
+        return Mth.lerp(a,yBodyRotO,yBodyRot);
+    }
+    *///?}
+
 }

@@ -1,5 +1,9 @@
 package com.enderium.smoothmount.mixin.client;
 
+import org.spongepowered.asm.mixin.Mixin;
+
+
+//? if >=1.21.11 {
 import com.enderium.smoothmount.client.animation.AnimationPack;
 import com.enderium.smoothmount.client.model.animation.entity.AnimationContext;
 import com.enderium.smoothmount.client.model.animation.entity.AnimationType;
@@ -8,7 +12,6 @@ import com.enderium.smoothmount.state.MountState;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
-import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 
 import java.lang.ref.WeakReference;
@@ -96,6 +99,12 @@ public class AvatarRenderStateMixin implements MountState, PlayerAnimationState 
         return vehicle.isPresent() ? ((MountState) vehicle.get()).smoothMount$getVehicleAttachmentPoint(entity) : Vec3.ZERO;
     }
 
+        @Override
+    public Vec3 smoothMount$getPassengerRidingPosition(Entity entity) {
+        Optional<Entity> vehicle = getLastVehicle();
+        return vehicle.isPresent() ? ((MountState) vehicle.get()).smoothMount$getPassengerRidingPosition(entity) : Vec3.ZERO;
+    }
+
     @Override
     public void smoothMount$copyFrom(PlayerAnimationState state) {
         PlayerAnimationState.super.smoothMount$copyFrom(state);
@@ -159,3 +168,9 @@ public class AvatarRenderStateMixin implements MountState, PlayerAnimationState 
 
 
 }
+//?} else {
+
+/*@Mixin(targets = "net.minecraft.client.Minecraft")
+public class AvatarRenderStateMixin {}
+*///?}
+

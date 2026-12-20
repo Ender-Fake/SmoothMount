@@ -13,6 +13,7 @@ public class EMFCompat {
 
     private static final HashSet<EMFEntity> disabledEntities=new HashSet<>();
 
+    private static boolean isEMFEnabled;
 
     public static void init() {
 
@@ -33,6 +34,7 @@ public class EMFCompat {
                 if (emfEntity.etf$isBlockEntity())return false;
                 return disabledEntities.contains(emfEntity);
             });
+            isEMFEnabled=true;
 
         } catch (Exception e) {
             log.error("EMF compat not load", e);
@@ -42,12 +44,14 @@ public class EMFCompat {
 
 
     public static void disableAnimation() {
+        if (!isEMFEnabled)return;
         disabledEntities.add(EMFAnimationApi.getCurrentEntity());
 
 
     }
 
     public static void enableAnimation() {
+        if (!isEMFEnabled)return;
         disabledEntities.remove(EMFAnimationApi.getCurrentEntity());
 
     }

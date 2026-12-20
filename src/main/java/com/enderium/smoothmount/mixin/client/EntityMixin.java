@@ -6,10 +6,15 @@ import com.enderium.smoothmount.client.entity.VehicleTypes;
 import com.enderium.smoothmount.client.model.animation.entity.AnimationType;
 import com.enderium.smoothmount.client.model.animation.entity.PlayerAnimationState;
 import com.enderium.smoothmount.client.util.CameraLerpUtils;
+import com.enderium.smoothmount.client.util.EntityUtils;
+import com.enderium.smoothmount.client.util.PredictRidingManager;
 import com.enderium.smoothmount.state.MountState;
 import net.minecraft.client.Minecraft;
 import net.minecraft.tags.BlockTags;
+//? if >=1.21.11 {
 import net.minecraft.world.entity.Avatar;
+//?} else
+//import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.LivingEntity;
@@ -17,7 +22,6 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -34,16 +38,35 @@ public abstract class EntityMixin implements MountState, EntityContext {
 
 
     @Shadow
-    protected abstract Vec3 getPassengerAttachmentPoint(Entity entity, EntityDimensions entityDimensions, float f);
-
-    @Shadow
     private EntityDimensions dimensions;
+
+    //? if >=1.21.1 {
+    @Shadow
+    protected abstract Vec3 getPassengerAttachmentPoint(Entity entity, EntityDimensions entityDimensions, float f);
 
     @Shadow
     public abstract Vec3 getVehicleAttachmentPoint(Entity entity);
 
     @Shadow
-    private @Nullable Entity vehicle;
+    public abstract Vec3 getPassengerRidingPosition(Entity passenger);
+
+    @Shadow
+    public abstract float getPreciseBodyRotation(float f);
+    //?} else {
+
+    /*@Shadow
+    public abstract double getPassengersRidingOffset();
+
+    @Shadow
+    public abstract double getMyRidingOffset();
+
+    @Shadow
+    public abstract float getViewYRot(float a);
+
+    *///?}
+
+    @Shadow
+    private Entity vehicle;
     @Shadow
     private float yRot;
 
@@ -52,9 +75,6 @@ public abstract class EntityMixin implements MountState, EntityContext {
 
     @Shadow
     public abstract void setPos(Vec3 vec3);
-
-    @Shadow
-    public abstract float getPreciseBodyRotation(float f);
 
     @Shadow
     public abstract Vec3 getPosition(float f);
@@ -69,6 +89,8 @@ public abstract class EntityMixin implements MountState, EntityContext {
     @Shadow
     public abstract float getYRot();
 
+
+
     @Unique
     private Vec3 lastMountPos = Vec3.ZERO;
 
@@ -78,6 +100,8 @@ public abstract class EntityMixin implements MountState, EntityContext {
     @Unique
     private int lastMountTime;
 
+
+    //? if >=1.21.11 {
     @Inject(method = "startRiding(Lnet/minecraft/world/entity/Entity;ZZ)Z", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;setPose(Lnet/minecraft/world/entity/Pose;)V"))
     public void startRide(Entity entity, boolean bl, boolean bl2, CallbackInfoReturnable<Boolean> cir) {
         Entity self = (Entity) (Object) this;
@@ -110,13 +134,43 @@ public abstract class EntityMixin implements MountState, EntityContext {
 
     }
 
+    //?} else {
+    /*@Inject(method = "startRiding(Lnet/minecraft/world/entity/Entity;Z)Z", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;setPose(Lnet/minecraft/world/entity/Pose;)V"))
+    public void startRide(Entity entity, boolean bl, CallbackInfoReturnable<Boolean> cir) {
+        Entity self = (Entity) (Object) this;
+        if (!(self instanceof Player player)) return;
+        if (!player.level().isClientSide()) return;
+        if (player == Minecraft.getInstance().player){
+//            if (lastVehicle!=null&&lastVehicle.get()==entity&& PredictRidingManager.getLastEntity()==entity) return;
+            lastVehicle = new WeakReference<>(entity);
+            return;
+        }
+        if (tickCount()-lastMountTime<2)return;
+        lastMountTime=tickCount();
+        lastVehicle = new WeakReference<>(entity);
+        PlayerAnimationState state = (PlayerAnimationState) player;
+        state.smoothMount$stopDismount();
+
+        AnimationType type = VehicleTypes.getType(entity);
+        state.animationType(type);
+        if (type != null) {
+            state.state(PlayerAnimationState.AnimationState.MOUNT);
+            state.animationType().mount(state, (EntityContext) player, (EntityContext) entity);
+        }
+        lastMountPos = EntityUtils.oldPosition(player);
+    }
+    *///?}
+
     @Inject(method = "stopRiding", at = @At("HEAD"))
     public void stopRide(CallbackInfo ci) {
+        //? if >=1.21.11 {
         if (!(((Object) this) instanceof Avatar player)) return;
+        //?} else
+        //if (!(((Object) this) instanceof Player player)) return;
         if (!player.level().isClientSide()) return;
         if (vehicle==null)return;
         if (tickCount()-lastMountTime<1)return;
-        lastMountPos = player.oldPosition();
+        lastMountPos = EntityUtils.oldPosition(player);
         PlayerAnimationState state = (PlayerAnimationState) player;
         state.smoothMount$stopMount();
 
@@ -155,14 +209,23 @@ public abstract class EntityMixin implements MountState, EntityContext {
         lastMountPos = vec;
     }
 
+    //? if <1.21.11 {
+    /*@Unique
+    private float mountYaw;
+    *///?}
+
     @Override
     public float getMountYaw() {
+        //? if <1.21.11 {
+        /*return mountYaw;
+        *///?} else
         return 0;
     }
 
     @Override
     public void setMountYaw(float yaw) {
-
+        //? if <1.21.11
+        //mountYaw=yaw;
     }
 
     @Override
@@ -177,14 +240,35 @@ public abstract class EntityMixin implements MountState, EntityContext {
 
     @Override
     public Vec3 smoothMount$getPassengerAttachmentPoint(Entity entity, float d) {
-        return this.getPassengerAttachmentPoint(entity, dimensions, d);
+        //? if >=1.21.1 {
+        return getPassengerAttachmentPoint(entity, dimensions, d);
+        //?} else
+        //return new Vec3(0,getPassengersRidingOffset(),0);
     }
 
     @Override
     public Vec3 smoothMount$getVehicleAttachmentPoint(Entity entity) {
+        //? if >=1.21.1 {
         return getVehicleAttachmentPoint(entity);
+        //?} else
+        //return new Vec3(0,-getMyRidingOffset(),0);
     }
 
+    @Override
+    public Vec3 smoothMount$getPassengerRidingPosition(Entity passenger) {
+        //? if >=1.21.1 {
+        return getPassengerRidingPosition(passenger);
+        //?} else
+        //return this.position().add(smoothMount$getPassengerAttachmentPoint(passenger, 1.0F));
+    }
+
+    @Override
+    public float smoothmount$getPreciseBodyRotation(float a) {
+        //? if >=1.21.1 {
+        return getPreciseBodyRotation(a);
+         //?} else
+        //return getViewYRot(a);
+    }
 
     /*@Inject(method = "startRiding(Lnet/minecraft/world/entity/Entity;ZZ)Z",at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;canAddPassenger(Lnet/minecraft/world/entity/Entity;)Z"))
     public void startRideTest(Entity entity, boolean bl, boolean bl2, CallbackInfoReturnable<Boolean> cir){
@@ -234,4 +318,16 @@ public abstract class EntityMixin implements MountState, EntityContext {
     public float xRot() {
         return xRot;
     }
+
+    //? if <=1.21.1 {
+    /*@Override
+    public int smoothMount$lastMountTick() {
+        return lastMountTime;
+    }
+
+    @Override
+    public void smoothMount$lastMountTick(int tick) {
+        lastMountTime=tick;
+    }
+    *///?}
 }

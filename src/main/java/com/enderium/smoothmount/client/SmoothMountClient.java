@@ -1,5 +1,6 @@
 package com.enderium.smoothmount.client;
 
+import com.enderium.smoothmount.client.util.EntityUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.phys.Vec3;
 
@@ -21,7 +22,7 @@ public class SmoothMountClient {
 
     public void onEndTick(Minecraft client) {
         if (client.player == null) return;
-        lastPlayerPos = client.player.oldPosition();
+        lastPlayerPos = EntityUtils.oldPosition(client.player);
 
     }
 

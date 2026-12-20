@@ -4,7 +4,7 @@ import com.enderium.smoothmount.client.animation.IndexedAnimation;
 import com.enderium.smoothmount.client.animation.TransformChannel;
 import com.enderium.smoothmount.client.animation.TransformTrack;
 import net.minecraft.client.model.geom.ModelPart;
-import org.jspecify.annotations.Nullable;
+
 
 import java.util.ArrayList;
 import java.util.List;
@@ -24,10 +24,25 @@ public class ModelAnimation implements AnimationChannel {
 
     public static ModelAnimation bake(ModelPart part, ModelAnimationDefinition definition) {
         List<Entry> entries = new ArrayList<>();
-        Function<String, @Nullable ModelPart> lookup = part.createPartLookup();
+
+        //? if >=1.21.11 {
+        Function<String, ModelPart> lookup = part.createPartLookup();
+        //?} else {
+        /*Function<String, ModelPart> lookup = s -> {
+            if (s.equals("root")) return part;
+            return part.getChild(s);
+        };
+        *///?}
+
         Map<String, TransformTrack> map = definition.boneAnimations();
         for (var entry : map.entrySet()) {
-            ModelPart find = lookup.apply(entry.getKey());
+            ModelPart find;
+            try {
+                find = lookup.apply(entry.getKey());
+            } catch (Exception e) {
+                System.err.println("Part \""+entry.getKey()+"\" not found");
+                continue;
+            }
             if (find == null) continue;
             entries.add(new Entry(find, entry.getValue().createChannel()));
         }

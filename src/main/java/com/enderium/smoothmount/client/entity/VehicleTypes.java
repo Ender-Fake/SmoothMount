@@ -3,20 +3,19 @@ package com.enderium.smoothmount.client.entity;
 import com.enderium.smoothmount.client.model.animation.entity.AnimationType;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.animal.camel.Camel;
+//? if >=1.21.11 {
 import net.minecraft.world.entity.animal.equine.AbstractHorse;
+//?} else
+//import net.minecraft.world.entity.animal.horse.AbstractHorse;
+//? if >=1.21.11 {
 import net.minecraft.world.entity.animal.pig.Pig;
-import net.minecraft.world.entity.vehicle.VehicleEntity;
+//?} else
+//import net.minecraft.world.entity.animal.Pig;
 
 public class VehicleTypes {
 
     //private static List<EntityType>
 
-    public static boolean isCorrectVehicle(Entity entity) {
-        if (entity instanceof Camel) return false;
-        if (entity instanceof VehicleEntity) return false;
-        if (entity instanceof AbstractHorse) return true;
-        return entity instanceof Pig;
-    }
 
     public static AnimationType getType(Entity entity) {
         if (entity instanceof Pig) return AnimationType.DefaultAnimation;

@@ -14,6 +14,6 @@ public interface EntityContext {
 
     float xRot();
 
-
+    float smoothmount$getPreciseBodyRotation(float a);
 
 }
