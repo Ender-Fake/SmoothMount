@@ -55,7 +55,7 @@ neoForge {
 
 
     mods {
-        register("physicsswapping") {
+        register("smoothmount") {
             sourceSet(sourceSets.main.get())
         }
     }
