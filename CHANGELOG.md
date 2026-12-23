@@ -3,3 +3,4 @@
 
 ### Fixed
 - Model body part offset computation now matches Blockbench animations
+- Cape adn Elytra rendering when using Entity Model Features (EMF) with Fresh Animations: Player Extension
