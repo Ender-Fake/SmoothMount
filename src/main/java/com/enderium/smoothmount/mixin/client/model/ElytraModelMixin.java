@@ -44,7 +44,7 @@ public abstract class ElytraModelMixin implements ModelCompat {
     @Override
     public void smoothMount$offset(PoseStack stack) {
         if (!isFresh)return;
-        //? if <=1.21.1 {
+        //? if <=26.2 {
         /*stack.mulPose(Axis.ZN.rotationDegrees(14f));
         stack.translate(0.3f,0,0);
         *///?} else {
