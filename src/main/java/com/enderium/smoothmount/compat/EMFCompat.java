@@ -1,5 +1,6 @@
 package com.enderium.smoothmount.compat;
 
+import com.enderium.smoothmount.client.model.animation.entity.PlayerAnimationState;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import traben.entity_model_features.EMFAnimationApi;
@@ -32,7 +33,9 @@ public class EMFCompat {
 
             EMFAnimationApi.registerPauseCondition(emfEntity -> {
                 if (emfEntity.etf$isBlockEntity())return false;
-                return disabledEntities.contains(emfEntity);
+                if (emfEntity instanceof PlayerAnimationState state)return !state.smoothMount$IsStopped();
+                return false;
+                //return disabledEntities.contains(emfEntity);
             });
             isEMFEnabled=true;
 

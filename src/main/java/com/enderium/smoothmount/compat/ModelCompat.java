@@ -5,13 +5,13 @@ public class ModelCompat {
 
     public static void animationStart() {
 
-        EMFCompat.disableAnimation();
+        //EMFCompat.disableAnimation();
 
     }
 
     public static void animationStop() {
 
-        EMFCompat.enableAnimation();
+        //EMFCompat.enableAnimation();
 
     }
 
